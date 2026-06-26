@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책통클럽 - 독서를 통해 공부의 기본 체력을 만드는 곳</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #1A3FA8;
+    --blue-light: #2B5AE8;
+    --blue-pale: #EBF0FF;
+    --teal: #00C4CC;
+    --purple: #8B5CF6;
+    --gold: #C9963A;
+    --dark: #0F1A3C;
+    --gray: #6B7280;
+    --bg: #F8FAFF;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER / HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0F1A3C 0%, #1A3FA8 60%, #2B5AE8 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,196,204,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .logo-text {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 6px 20px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--teal); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    opacity: 0.85;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-tags {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .hero-tag span { font-size: 20px; margin-right: 6px; }
+
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 80px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block;
+    background: var(--blue-pale);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+  .section-title .accent { color: var(--blue-light); }
+  .section-desc {
+    font-size: 16px;
+    color: var(--gray);
+    max-width: 600px;
+  }
+  .section-head { margin-bottom: 52px; }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem { background: #fff; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .problem-card {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border-left: 4px solid var(--blue-light);
+    transition: transform .2s;
+  }
+  .problem-card:hover { transform: translateY(-4px); }
+  .problem-card .icon { font-size: 32px; margin-bottom: 14px; }
+  .problem-card p { font-size: 15px; color: var(--dark); font-weight: 500; line-height: 1.6; }
+
+  .philosophy-box {
+    background: linear-gradient(135deg, var(--dark), var(--blue));
+    border-radius: 20px;
+    padding: 44px 40px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media(max-width:640px){ .philosophy-box { grid-template-columns: 1fr; } }
+  .philosophy-box .quote {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: -1px;
+  }
+  .philosophy-box .quote em { color: var(--teal); font-style: normal; }
+  .philosophy-items { display: flex; flex-direction: column; gap: 16px; }
+  .philosophy-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 15px; line-height: 1.5;
+  }
+  .philosophy-item .dot {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ─── FEATURES ─── */
+  .features { background: var(--bg); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(26,63,168,0.07);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .feature-card:hover { box-shadow: 0 8px 32px rgba(26,63,168,0.15); transform: translateY(-4px); }
+  .feature-icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+  }
+  .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ─── CURRICULUM ─── */
+  .curriculum { background: #fff; }
+
+  .curriculum-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  @media(max-width:640px){ .curriculum-tabs { grid-template-columns: 1fr; } }
+
+  .curriculum-tab {
+    border-radius: 20px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .curriculum-tab::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 12px; right: 16px;
+    font-size: 60px;
+    font-weight: 900;
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .curriculum-tab.t1 { background: linear-gradient(135deg, #EBF0FF, #C7D7FF); }
+  .curriculum-tab.t2 { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+  .curriculum-tab.t3 { background: linear-gradient(135deg, #F3E8FF, #DDD6FE); }
+  .curriculum-tab .num {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+  .curriculum-tab h3 { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+  .curriculum-tab p { font-size: 14px; color: #444; line-height: 1.6; }
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+  }
+  @media(max-width:640px){ .stages { grid-template-columns: 1fr; } }
+  .stage {
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .stage:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--blue-light);
+    z-index: 1;
+  }
+  @media(max-width:640px){
+    .stage:not(:last-child)::after { content: '↓'; right: 50%; bottom: -12px; top: auto; transform: translateX(50%); }
+  }
+  .stage-num {
+    width: 40px; height: 40px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    margin: 0 auto 14px;
+  }
+  .stage h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .stage p { font-size: 13px; color: var(--gray); }
+
+  /* ─── TARGET ─── */
+  .target { background: var(--bg); }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .target-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: transform .2s;
+  }
+  .target-card:hover { transform: translateY(-3px); }
+  .target-card .check {
+    width: 32px; height: 32px;
+    background: var(--blue-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--blue);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .target-card p { font-size: 15px; font-weight: 500; line-height: 1.5; }
+
+  /* ─── READING METHOD ─── */
+  .method { background: #fff; }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media(max-width:700px){ .method-grid { grid-template-columns: 1fr; } }
+
+  .method-visual {
+    background: linear-gradient(135deg, var(--dark), #1A3FA8);
+    border-radius: 24px;
+    padding: 40px 32px;
+    color: #fff;
+    text-align: center;
+  }
+  .flow-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .flow-arrow { color: var(--teal); font-size: 18px; }
+  .method-visual .tagline {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--teal);
+    margin-top: 16px;
+  }
+
+  .method-points { display: flex; flex-direction: column; gap: 20px; }
+  .method-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 14px;
+  }
+  .method-point .num {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .method-point h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .method-point p { font-size: 14px; color: var(--gray); line-height: 1.5; }
+
+  /* ─── RESULTS ─── */
+  .results { background: var(--bg); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .result-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--blue-light);
+  }
+  .result-card .icon { font-size: 36px; margin-bottom: 12px; }
+  .result-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .result-card p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+  /* ─── CTA ─── */
+  .cta {
+    background: linear-gradient(135deg, #0F1A3C 0%, #1A3FA8 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .cta h2 {
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .cta h2 em { color: var(--teal); font-style: normal; }
+  .cta p { font-size: 17px; opacity: 0.85; margin-bottom: 40px; }
+
+  .cta-box {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 36px 48px;
+    min-width: 320px;
+  }
+  .cta-box .label { font-size: 13px; letter-spacing: 2px; opacity: 0.6; margin-bottom: 12px; }
+  .cta-box .phone { font-size: 34px; font-weight: 900; color: var(--teal); margin-bottom: 8px; }
+  .cta-box .hours { font-size: 14px; opacity: 0.7; }
+  .cta-btn {
+    display: inline-block;
+    margin-top: 32px;
+    background: var(--teal);
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:hover { background: #00e0e8; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a1024;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 14px;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ─── UTIL ─── */
+  @media(max-width:480px) {
+    section { padding: 60px 16px; }
+    .philosophy-box { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="logo-wrap">
+    <div class="logo-icon">📚</div>
+    <span class="logo-text">책통클럽</span>
+  </div>
+
+  <h1>읽는 힘이<br><span>모든 공부의 힘</span>입니다</h1>
+  <p class="hero-sub">독서를 통해 공부의 기본 체력을 만드는 곳<br>유아 후반 ~ 초등 고학년 · 중학생 · 성인까지</p>
+  <div class="hero-tags">
+    <div class="hero-tag"><span>📖</span>어휘력</div>
+    <div class="hero-tag"><span>🧠</span>독해력</div>
+    <div class="hero-tag"><span>💬</span>사고력</div>
+    <div class="hero-tag"><span>✍️</span>서술력</div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- ══════════════ PROBLEM ══════════════ -->
+<section class="problem">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">이런 고민 있으신가요?</div>
+      <h2 class="section-title">우리 아이, 책은 읽는데<br><span class="accent">왜 남는 게 없을까요?</span></h2>
+      <p class="section-desc">책 권수가 많다고 독서력이 저절로 자라지는 않습니다. 중요한 것은 읽는 과정 속에서 아이에게 무엇이 남았는가입니다.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">😔</div>
+        <p>지문을 정확히 이해하지 못해<br>문제를 틀리는 아이</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📕</div>
+        <p>책은 읽지만 내용을<br>기억하지 못하는 아이</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">✏️</div>
+        <p>서술형 · 논술형 문제에<br>약한 아이</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">😞</div>
+        <p>책 읽기를 어려워하거나<br>흥미를 느끼지 못하는 아이</p>
+      </div>
+    </div>
+
+    <div class="philosophy-box">
+      <div class="quote">
+        이제 독서는<br>
+        <em>'많이 읽기'</em>보다<br>
+        <em>'어떻게 읽는지'</em>가<br>
+        더 중요합니다
+      </div>
+      <div class="philosophy-items">
+        <div class="philosophy-item">
+          <div class="dot"></div>
+          <span>글자를 따라 읽는 것만으로는 문장의 의미와 구조를 놓치기 쉽습니다.</span>
+        </div>
+        <div class="philosophy-item">
+          <div class="dot"></div>
+          <span>제대로 읽고, 다시 생각하고, 자기 말로 정리하는 과정이 필요합니다.</span>
+        </div>
+        <div class="philosophy-item">
+          <div class="dot"></div>
+          <span>요즘 교육은 '결과'보다 '습관과 과정'을 더 중요하게 봅니다.</span>
+        </div>
+        <div class="philosophy-item">
+          <div class="dot"></div>
+          <span>생각하고 표현하는 과정이 쌓일 때 배움은 아이의 실력이 됩니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FEATURES ══════════════ -->
+<section class="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">책통클럽의 특징</div>
+      <h2 class="section-title">아이의 평생 학습 능력을 키우는<br><span class="accent">가장 확실한 선택</span></h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#EBF0FF;">🔍</div>
+        <h3>정독법 훈련</h3>
+        <p>글자 너머의 의미를 정확히 읽는 힘. 한 글자씩 읽는 습관에서 벗어나 의미를 한 번에 읽는 훈련.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#E0F7FA;">🧠</div>
+        <h3>문해력·독해력 강화</h3>
+        <p>읽기 → 이해 → 요약 → 서술로 이어지는 체계적 훈련. 모든 공부의 기본을 완성합니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#F3E8FF;">📚</div>
+        <h3>자체 교재 &amp; 특허 교재</h3>
+        <p>연구·개발한 자체 교재와 특허받은 교재를 사용하여 훈련 효과를 극대화합니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FFF7E6;">📈</div>
+        <h3>훈련형 독서 프로그램</h3>
+        <p>단계별 반복 훈련으로 실질적인 읽기 능력을 향상시키는 체계적 프로그램.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:#FFF0F0;">👨‍👩‍👧‍👦</div>
+        <h3>폭넓은 수업 대상</h3>
+        <p>유아 후반 ~ 초등 고학년, 중학생까지. 성인도 수업 가능한 전 연령 프로그램.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CURRICULUM ══════════════ -->
+<section class="curriculum">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">커리큘럼</div>
+      <h2 class="section-title">책통클럽 <span class="accent">3대 핵심 커리큘럼</span></h2>
+      <p class="section-desc">초등 저학년부터 중등, 수능까지 단계별로 연결되는 독서·학습 시스템</p>
+    </div>
+
+    <div class="curriculum-tabs">
+      <div class="curriculum-tab t1" data-num="01">
+        <div class="num">01</div>
+        <h3>정독 훈련</h3>
+        <p>대충 읽지 않고 정확하게 읽는 힘.<br>읽는 속도와 이해하는 속도를 동시에 향상시킵니다.</p>
+      </div>
+      <div class="curriculum-tab t2" data-num="02">
+        <div class="num">02</div>
+        <h3>메타인지 훈련</h3>
+        <p>내가 무엇을 알고 모르는지 아는 힘.<br>핵심 내용을 파악하고 스스로 점검하는 능력을 키웁니다.</p>
+      </div>
+      <div class="curriculum-tab t3" data-num="03">
+        <div class="num">03</div>
+        <h3>탐구독서 과정</h3>
+        <p>생각의 깊이를 만드는 독서.<br>읽은 내용을 논리적으로 표현하는 힘을 기릅니다.</p>
+      </div>
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="stage-num">A</div>
+        <h4>A 단계</h4>
+        <p>기초 독해력 완성</p>
+      </div>
+      <div class="stage">
+        <div class="stage-num">B</div>
+        <h4>B 단계</h4>
+        <p>사고력 · 분석력 향상</p>
+      </div>
+      <div class="stage">
+        <div class="stage-num">C</div>
+        <h4>C 단계</h4>
+        <p>통합적 사고 · 서술력 완성</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TARGET ══════════════ -->
+<section class="target">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">이런 아이에게 추천합니다</div>
+      <h2 class="section-title">훈련을 통해<br><span class="accent">문해력은 향상됩니다</span></h2>
+      <p class="section-desc">처음부터 잘하지 않아도 괜찮습니다. 반복된 훈련은 아이 안에 차곡차곡 쌓입니다.</p>
+    </div>
+
+    <div class="target-grid">
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>지문을 정확히 이해하지 못해 문제를 틀리는 아이</p>
+      </div>
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>책은 읽지만 내용을 기억하지 못하는 아이</p>
+      </div>
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>서술형 · 논술형 문제에 약한 아이</p>
+      </div>
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>책 읽기를 어려워하거나 흥미를 느끼지 못하는 아이</p>
+      </div>
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>국어 공부와 독서·논술을 시작하기 전 기초를 다지고 싶은 아이</p>
+      </div>
+      <div class="target-card">
+        <div class="check">✓</div>
+        <p>읽는 속도가 느려 시험에서 시간이 부족한 중학생</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ METHOD ══════════════ -->
+<section class="method">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">책통의 독서법</div>
+      <h2 class="section-title">왜 책통은 <span class="accent">의미단위</span>로 읽을까요?</h2>
+      <p class="section-desc">단순히 많이 읽는 것보다 '제대로 이해하며 읽는 힘'을 키우기 위해 의미단위 정독을 합니다.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-visual">
+        <p style="opacity:.7;font-size:14px;margin-bottom:20px;">4단계 독서훈련</p>
+        <div class="flow-steps">
+          <div class="flow-step">정독</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">재독</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">탐구</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">서술</div>
+        </div>
+        <p style="font-size:14px;opacity:.8;margin-bottom:8px;">읽기 → 이해하기 → 생각하기 → 구조화하기</p>
+        <div class="tagline">책을 읽는 데서 끝나지 않고<br>아이의 머릿속에 남는 독서를 만듭니다</div>
+      </div>
+
+      <div class="method-points">
+        <div class="method-point">
+          <div class="num">1</div>
+          <div>
+            <h4>뜻끼리 묶어서 읽기</h4>
+            <p>한 글자씩이 아니라 의미 덩어리로 읽어서 이해가 훨씬 빠릅니다.</p>
+          </div>
+        </div>
+        <div class="method-point">
+          <div class="num">2</div>
+          <div>
+            <h4>의미단위 읽기는 퍼즐 맞추기</h4>
+            <p>조각들을 연결하면 멋진 그림이 나타나듯, 의미단위로 읽으면 글의 내용을 이해하게 됩니다.</p>
+          </div>
+        </div>
+        <div class="method-point">
+          <div class="num">3</div>
+          <div>
+            <h4>습관을 만드는 훈련</h4>
+            <p>매일 읽는 루틴, 집중해서 읽는 태도. 생각을 정리하는 힘과 자기 말로 표현하는 자신감이 함께 자랍니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RESULTS ══════════════ -->
+<section class="results">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">책통클럽이 만드는 변화</div>
+      <h2 class="section-title">이런 변화를 <span class="accent">경험합니다</span></h2>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="icon">🎯</div>
+        <h4>글을 정확히 이해</h4>
+        <p>핵심 내용을 파악하고 지문을 바르게 이해하는 힘이 생깁니다.</p>
+      </div>
+      <div class="result-card">
+        <div class="icon">✍️</div>
+        <h4>서술형 자신감 UP</h4>
+        <p>서술형·논술형 문제에 자신감이 생기고 점수가 올라갑니다.</p>
+      </div>
+      <div class="result-card">
+        <div class="icon">💡</div>
+        <h4>생각을 논리적으로 표현</h4>
+        <p>자신의 생각을 논리적으로 말하고 쓸 수 있게 됩니다.</p>
+      </div>
+      <div class="result-card">
+        <div class="icon">📊</div>
+        <h4>전 과목 성적 향상</h4>
+        <p>공부 흐름과 성적에 눈에 띄는 변화가 생깁니다.</p>
+      </div>
+      <div class="result-card">
+        <div class="icon">⚡</div>
+        <h4>독해 속도 향상</h4>
+        <p>빠르게 읽고 정확하게 이해하는 속도가 빨라집니다.</p>
+      </div>
+      <div class="result-card">
+        <div class="icon">🌱</div>
+        <h4>평생 학습 습관</h4>
+        <p>좋은 독서 습관이 아이의 평생 학습 능력의 기초가 됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section class="cta">
+  <div class="container">
+    <h2>우리 아이에게 필요한 건<br><em>'더 많은 책'</em>이 아니라<br><em>'남는 독서 습관'</em>입니다</h2>
+    <p>책통클럽은 아이의 독서가 진짜 실력으로 이어지도록 함께합니다.</p>
+
+    <div class="cta-box">
+      <div class="label">교육 상담 및 문의</div>
+      <div class="phone">📞 010-3088-1848</div>
+      <div class="hours">평일 · 주말 상담 가능</div>
+    </div>
+
+    <br>
+    <a class="cta-btn" href="#">무료 체험 수업 신청하기</a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <strong>책통클럽</strong> | 인천 남동구 소래역로 94, 1110동 1803호<br>
+  <span style="font-size:12px;margin-top:6px;display:block;">© 2026 책통클럽. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
